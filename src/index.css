@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+.field-content {
+  field-sizing: content;
+}
+
+.demo-animate-auto {
+  overflow: hidden;
+  transition: height 0.45s ease-in-out;
+}
+
+.anchor-target {
+  anchor-name: --my-anchor;
+}
+
+.anchored-popup {
+  position: absolute;
+  white-space: nowrap;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% -10px;
+  position-anchor: --my-anchor;
+}
+
+@supports (bottom: anchor(top)) {
+  .anchored-popup {
+    bottom: anchor(top);
+    left: anchor(center);
+  }
+}
+
+.linear-demo {
+  transition: transform 0.8s linear(0, 0.1, 0.4, 1, 0.8, 1);
+}
+
+.linear-demo:hover {
+  transform: translateX(30px);
+}
+
+.shape-demo {
+  clip-path: shape(from 0% 0%, line to 100% 0%, curve to 50% 100% with 80% 20%, close);
+}
+
+.modern-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: white;
+  border: 2px solid #6366f1;
+  padding-right: 3rem;
+  background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1.2rem;
+}
+
+@supports (appearance: base-select) {
+  .modern-select {
+    appearance: base-select;
+    background-image: none;
+  }
+}
+
+.modern-select::picker-icon {
+  content: "▾";
+  color: #6366f1;
+  font-size: 1.2em;
+}
+
+.hover-box {
+  interest-delay: 2s;
+  cursor: pointer;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+  transition-delay: 2s;
+}
+
+.hover-box:hover {
+  background-color: #e0e7ff;
+  border-color: #818cf8;
+}
+
+.demo-stagger-item {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.in-view .demo-stagger-item {
+  animation: slideIn 0.5s calc(var(--fallback-index, 0) * 0.12s) ease both;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
